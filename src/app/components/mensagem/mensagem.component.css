@@ -1,5 +1,23 @@
 .erro__texto {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--vermelho);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--vermelho);
+}
+.erro__icone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: var(--vermelho);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
 }
