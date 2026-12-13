@@ -146,8 +146,11 @@ table {
 
 
 body {
-  background-color: var(--branco);
+  background: linear-gradient(160deg, #e8eef4 0%, var(--cor-de-fundo) 55%, #dbe5ee 100%);
+  min-height: 100vh;
   font-family: var(--fonte-principal);
   font-size: 16px;
   font-weight: 400;
 }
+
+* { box-sizing: border-box; }

@@ -21,7 +21,10 @@ export class CadastroComponent implements OnInit {
     if (form.valid) {
       this.router.navigate(["./sucesso"]);
     } else {
-      alert("Formulario invalido");
+      form.control.markAllAsTouched();
+      document
+        .querySelector<HTMLElement>(".campo__escrita.ng-invalid")
+        ?.focus();
     }
     console.log("Formulário enviado", form.control);
   }

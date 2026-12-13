@@ -1,84 +1,116 @@
 .principal {
-  width: 50vw;
-  margin: 5em auto 6em auto;
+  width: min(100% - 2rem, 720px);
+  margin: 2rem auto 3rem;
+  background: var(--branco);
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 47, 82, 0.18);
+  padding: 1.75rem 1.25rem 2rem;
 }
 
 .principal__titulo {
-  font-style: normal;
   font-weight: 700;
-  font-size: 26px;
-  color: var(--laranja);
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+  color: var(--azul);
+  margin: 0 0 0.5rem;
+}
+
+.principal__descricao {
+  color: var(--cinza);
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+}
+
+.formulario__secao {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
 }
 
 .principal__subtitulo {
   font-weight: 700;
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 1.0625rem;
   color: var(--azul);
-  margin: 3em 0 2em 0;
+  padding: 1.75rem 0 0.25rem;
+  border-bottom: 2px solid var(--laranja);
+  width: 100%;
+  margin-bottom: 1rem;
 }
+
+.formulario__campo { margin-bottom: 1.1rem; min-width: 0; }
+
 .campo__etiqueta {
   display: block;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 24px;
+  font-weight: 600;
+  font-size: 0.875rem;
   color: var(--azul);
-  margin-left: 1em;
+  margin-bottom: 0.4rem;
 }
+
+.campo__obrigatorio { color: var(--vermelho); }
+.campo__opcional { color: var(--cinza-claro); font-weight: 400; }
 
 .campo__escrita {
-  border: 1px solid var(--azul);
-  border-radius: 24px;
-  padding: 1em;
   width: 100%;
+  min-height: 48px;
+  border: 1.5px solid #b8c4d0;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--preto);
+  background: #fbfcfe;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-.formulario__campo {
-  margin: 0.6em 3em 0.6em 0;
+.campo__escrita::placeholder { color: #9aa7b4; }
+.campo__escrita:hover { border-color: #7d97ad; }
+.campo__escrita:focus {
+  outline: none;
+  border-color: var(--azul);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(0, 47, 82, 0.14);
 }
 
-.formulario__dupla {
-  display: flex;
+.campo__escrita.ng-touched.ng-invalid {
+  border-color: var(--vermelho);
+  background: #fdf3f2;
 }
+.campo__escrita.ng-touched.ng-invalid:focus {
+  box-shadow: 0 0 0 4px rgba(217, 73, 55, 0.16);
+}
+.campo__escrita.ng-touched.ng-valid { border-color: #2e9e6b; }
+
+.formulario__dupla { display: grid; gap: 0; }
+
+.container-button { margin-top: 1.75rem; text-align: center; }
 
 .formulario__botao {
-  background: var(--laranja);
-  padding: 1em 4em;
+  width: 100%;
+  min-height: 52px;
+  background: linear-gradient(97.54deg, #002f52 35.49%, #326589 165.37%);
+  padding: 0.9rem 2rem;
+  font: inherit;
   font-weight: 700;
-  font-size: 20px;
-  line-height: 30px;
+  font-size: 1.0625rem;
   border: none;
+  border-radius: 12px;
   color: var(--branco);
   cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.formulario__botao:hover { filter: brightness(1.12); box-shadow: 0 10px 22px rgba(0, 47, 82, 0.28); }
+.formulario__botao:active { transform: translateY(1px); }
+.formulario__botao:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+
+.formulario__ajuda { color: var(--cinza-claro); font-size: 0.8125rem; margin-top: 0.75rem; }
+
+@media (min-width: 640px) {
+  .principal { padding: 2.5rem 2.75rem; margin-top: 3.5rem; }
+  .formulario__dupla { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .formulario__botao { width: auto; min-width: 280px; }
 }
 
-.container-button {
-  text-align: center;
-  margin-top: 20px;
-}
-
-.formulario__erro {
-  display: flex;
-  margin-top: 0.5em;
-  align-items: center;
-}
-
-.erro__imagem {
-  width: 16px;
-  height: 16px;
-  margin: 0 0.5em;
-  background-image: url("/assets/img/warning.png");
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-
-.erro__texto {
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--vermelho);
-}
-
-.ng-touched.ng-invalid:not(form) {
-  border-color: red;
-  color: red;
+@media (prefers-reduced-motion: reduce) {
+  .campo__escrita, .formulario__botao { transition: none; }
 }
