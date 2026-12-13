@@ -1,0 +1,6 @@
+{
+  "framework": "angular",
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist/forms-reativos/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-mensagem',
   templateUrl: './mensagem.component.html',
   styleUrls: ['./mensagem.component.css']

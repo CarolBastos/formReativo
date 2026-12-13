@@ -4,6 +4,7 @@ import { NgForm } from "@angular/forms";
 import { ConsultaCepService } from "../service/consulta-cep.service";
 
 @Component({
+  standalone: false,
   selector: "app-cadastro",
   templateUrl: "./cadastro.component.html",
   styleUrls: ["./cadastro.component.css"],

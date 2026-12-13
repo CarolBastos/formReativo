@@ -9,6 +9,7 @@ import {
 import { Observable, map } from "rxjs";
 
 @Directive({
+  standalone: false,
   selector: "[validadorCep]",
   providers: [
     {
