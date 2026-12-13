@@ -7,7 +7,7 @@ import { SucessoCadastroComponent } from "./sucesso-cadastro/sucesso-cadastro.co
 import { FormsModule } from "@angular/forms";
 import { MensagemComponent } from "./components/mensagem/mensagem.component";
 import { MaiorIdadeDirective } from "./directives/maior-idade.directive";
-import { HttpClientModule } from "@angular/common/http";
+import { provideHttpClient } from "@angular/common/http";
 import { ValidandoCepDirective } from "./directives/validando-cep.directive";
 
 @NgModule({
@@ -19,8 +19,8 @@ import { ValidandoCepDirective } from "./directives/validando-cep.directive";
     MaiorIdadeDirective,
     ValidandoCepDirective,
   ],
-  imports: [BrowserModule, AppRoutingModule, FormsModule, HttpClientModule],
-  providers: [],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
