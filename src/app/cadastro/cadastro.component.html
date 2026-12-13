@@ -1,18 +1,21 @@
 <main class="principal">
-  <h2 class="principal__titulo">Dados do cadastro</h2>
+  <header class="principal__cabecalho">
+    <h2 class="principal__titulo">Dados do cadastro</h2>
+    <p class="principal__descricao">Preencha seus dados pessoais e endereço. Os campos marcados com <span aria-hidden="true">*</span> são obrigatórios.</p>
+  </header>
 
   <form
     class="principal__formulario"
     id="formulario"
-    #f="ngForm"
+    #f="ngForm" novalidate
     (ngSubmit)="cadastrar(f)"
   >
-    <h3 class="principal__subtitulo">Dados pessoais</h3>
+    <fieldset class="formulario__secao"><legend class="principal__subtitulo">Dados pessoais</legend>
     <div class="formulario__campo">
-      <label class="campo__etiqueta" for="nome">Nome Completo</label>
+      <label class="campo__etiqueta" for="nome">Nome Completo <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
       <input
         name="nome"
-        id="nome"
+        id="nome" autocomplete="name" placeholder="Ex.: Maria da Silva"
         class="campo__escrita"
         ngModel
         required
@@ -32,10 +35,10 @@
     </div>
     <div class="formulario__dupla">
       <div class="formulario__campo">
-        <label class="campo__etiqueta" for="nascimento">Nascimento</label>
+        <label class="campo__etiqueta" for="nascimento">Nascimento <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
         <input
           name="nascimento"
-          id="nascimento"
+          id="nascimento" autocomplete="bday"
           type="date"
           class="campo__escrita"
           ngModel
@@ -59,10 +62,10 @@
         </div>
       </div>
       <div class="formulario__campo">
-        <label class="campo__etiqueta" for="telefone">Contato</label>
+        <label class="campo__etiqueta" for="telefone">Contato <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
         <input
           name="telefone"
-          id="telefone"
+          id="telefone" autocomplete="tel" inputmode="tel"
           type="tel"
           placeholder="(XX) XXXXX-XXXX"
           class="campo__escrita"
@@ -86,10 +89,10 @@
       </div>
     </div>
     <div class="formulario__campo">
-      <label class="campo__etiqueta" for="email">E-mail</label>
+      <label class="campo__etiqueta" for="email">E-mail <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
       <input
         name="email"
-        id="email"
+        id="email" autocomplete="email" inputmode="email" placeholder="exemplo@dominio.com"
         type="email"
         class="campo__escrita"
         ngModel
@@ -109,13 +112,14 @@
       </div>
     </div>
 
-    <h3 class="principal__subtitulo">Endereço</h3>
+    </fieldset>
+    <fieldset class="formulario__secao"><legend class="principal__subtitulo">Endereço</legend>
 
     <div class="formulario__campo">
-      <label class="campo__etiqueta" for="cep">CEP</label>
+      <label class="campo__etiqueta" for="cep">CEP <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
       <input
         name="cep"
-        id="cep"
+        id="cep" autocomplete="postal-code" inputmode="numeric" placeholder="00000-000"
         class="campo__escrita"
         ngModel
         required
@@ -126,7 +130,7 @@
         (blur)="consultaCep($event, f)"
         validadorCep
       />
-      <div id="erro" *ngIf="(cep?.invalid && cep?.touched) || cep?.dirty">
+      <div class="campo__erro" *ngIf="(cep?.invalid && cep?.touched) || cep?.dirty">
         <app-mensagem
           *ngIf="cep?.errors?.['required']"
           mensagem="O campo de cep é obrigatório"
@@ -143,10 +147,10 @@
     </div>
 
     <div class="formulario__campo">
-      <label class="campo__etiqueta" for="endereco">Endereço</label>
+      <label class="campo__etiqueta" for="endereco">Endereço <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
       <input
         name="endereco"
-        id="endereco"
+        id="endereco" autocomplete="street-address" placeholder="Rua, avenida..."
         class="campo__escrita"
         ngModel
         required
@@ -164,10 +168,10 @@
     </div>
     <div class="formulario__dupla">
       <div class="formulario__campo">
-        <label class="campo__etiqueta" for="numero">Numero</label>
+        <label class="campo__etiqueta" for="numero">Número <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
         <input
           name="numero"
-          id="numero"
+          id="numero" inputmode="numeric" placeholder="123"
           class="campo__escrita"
           ngModel
           required
@@ -184,7 +188,7 @@
         </div>
       </div>
       <div class="formulario__campo">
-        <label class="campo__etiqueta" for="complemento">Complemento</label>
+        <label class="campo__etiqueta" for="complemento">Complemento <span class="campo__opcional">(opcional)</span></label>
         <input
           name="complemento"
           id="complemento"
@@ -195,10 +199,10 @@
       </div>
     </div>
     <div class="formulario__campo">
-      <label class="campo__etiqueta" for="bairro">Bairro</label>
+      <label class="campo__etiqueta" for="bairro">Bairro <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
       <input
         name="bairro"
-        id="bairro"
+        id="bairro" autocomplete="address-level3"
         class="campo__escrita"
         ngModel
         required
@@ -216,10 +220,10 @@
     </div>
     <div class="formulario__dupla">
       <div class="formulario__campo">
-        <label class="campo__etiqueta" for="cidade">Cidade</label>
+        <label class="campo__etiqueta" for="cidade">Cidade <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
         <input
           name="cidade"
-          id="cidade"
+          id="cidade" autocomplete="address-level2"
           class="campo__escrita"
           ngModel
           required
@@ -237,15 +241,16 @@
       </div>
 
       <div class="formulario__campo">
-        <label class="campo__etiqueta" for="estado">UF</label>
+        <label class="campo__etiqueta" for="estado">UF <span class="campo__obrigatorio" aria-hidden="true">*</span></label>
         <select
-          id="estado"
+          id="estado" autocomplete="address-level1"
           name="estado"
           class="campo__escrita"
           ngModel
           required
           #estado="ngModel"
         >
+          <option value="" disabled selected>Selecione o estado</option>
           <option value="AC">Acre</option>
           <option value="AL">Alagoas</option>
           <option value="AP">Amapá</option>
@@ -287,8 +292,10 @@
       </div>
     </div>
 
+    </fieldset>
     <div class="container-button">
       <button type="submit" class="formulario__botao">Enviar formulário</button>
+      <p class="formulario__ajuda">Ao enviar, você confirma que os dados estão corretos.</p>
     </div>
   </form>
 </main>
